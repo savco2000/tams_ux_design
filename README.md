@@ -29,21 +29,21 @@ Data, authentication, and server actions are placeholders. API endpoints referen
 
 Entry pages:
 
-- [Sign in](/home/devuser/tams_ux_design/src/login-page.html)
-- [Executive dashboard](/home/devuser/tams_ux_design/src/dashboards/executive.html)
-- [Maryland dashboard](/home/devuser/tams_ux_design/src/dashboards/maryland.html)
-- [Security findings](/home/devuser/tams_ux_design/src/technical-assessment/security-findings.html)
-- [Security governance](/home/devuser/tams_ux_design/src/operational-assessment/security-governance.html)
+- [Sign in](src/login-page.html)
+- [Executive dashboard](src/dashboards/executive.html)
+- [Maryland dashboard](src/dashboards/maryland.html)
+- [Security findings](src/technical-assessment/security-findings.html)
+- [Security governance](src/operational-assessment/security-governance.html)
 
 ## Technology
 
 - HTML5
-- Tailwind CSS 4
+- Plain CSS
 - HTMX 1.9.10
-- Inter font
-- Inline SVG icons and Tailwind utility classes
+- Geist and JetBrains Mono fonts
+- Inline SVG icons
 
-The application screens load the compiled [src/output.css](/home/devuser/tams_ux_design/src/output.css). Styles are authored in [src/input.css](/home/devuser/tams_ux_design/src/input.css), which imports Tailwind and adds project-specific theme values and small CSS enhancements.
+The screens load [src/tams.css](src/tams.css) directly. No CSS compilation or npm packages are required. The fonts and HTMX are loaded from external services; system fonts provide a fallback when the font service is unavailable.
 
 HTMX adds behavior to static HTML by requesting server-rendered fragments. Examples include:
 
@@ -60,41 +60,18 @@ Several interactions rely on placeholder endpoints such as `/api/findings`, `/ap
 
 ### Requirements
 
-- Node.js and npm
 - A browser
-- A static file server or a local development server
-
-### Install dependencies
-
-```bash
-npm install
-```
+- Python 3, or another static file server
 
 ### Preview the prototype
 
-The project does not include a start script. From the repository root, serve the `src` directory with a static server:
+From the repository root, serve the `src` directory:
 
 ```bash
-npx serve src
+python3 -m http.server 8000 --directory src
 ```
 
-If `serve` is not already available, npm may prompt you to install it.
-
-Open the sign-in page or choose a direct HTML entry page from the `src` directory. Relative assets and links assume the project is hosted with `src` as the web root.
-
-### Compile Tailwind CSS
-
-To rebuild the stylesheet once:
-
-```bash
-npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css
-```
-
-To rebuild automatically while editing:
-
-```bash
-npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch
-```
+Open `http://localhost:8000/login-page.html`, or choose a direct HTML entry page from the `src` directory. Relative assets and links assume the project is hosted with `src` as the web root.
 
 ## Project structure
 
@@ -120,8 +97,7 @@ src/
   forgot-password.html
   check-your-email.html
   choose-new-password.html
-  input.css
-  output.css
+  tams.css                    Shared plain CSS
 ```
 
 ## UX patterns

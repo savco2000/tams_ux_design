@@ -1,97 +1,90 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-50">
+<html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sign in - Tabiri TAMS</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-    </style>
+    <link href="tams.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
 </head>
-<body class="h-full flex flex-col justify-center py-12 sm:px-6 lg:px-8 text-slate-900">
+<body class="auth-page">
 
-    <div class="sm:mx-auto sm:w-full sm:max-w-md">
-        <div class="flex justify-center">
-            <div class="h-12 w-auto flex items-center gap-2">
-                <img class="h-8 w-auto" src="assets/svg/logo.svg" alt="Tabiri">               
+    <div>
+        <div>
+            <div>
+                <img src="assets/svg/logo.svg" alt="Tabiri">
             </div>
         </div>
-        <h2 class="mt-6 text-center text-2xl font-bold tracking-tight text-slate-900">
+        <h2>
             Sign in to your account
         </h2>
-        <p class="mt-2 text-center text-sm text-slate-500">
+        <p>
             Tabiri Analytics Management System (TAMS)
         </p>
     </div>
 
-    <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div class="bg-white py-8 px-4 shadow-sm ring-1 ring-slate-900/5 sm:rounded-xl sm:px-10">
+    <div>
+        <div>
             
-            <form class="space-y-6" action="/dashboard" method="POST">
+            <form action="/dashboard" method="POST">
                 
                 <div>
-                    <label for="email" class="block text-sm font-medium text-slate-700">
+                    <label for="email">
                         Email address
                     </label>
-                    <div class="mt-1">
-                        <input id="email" name="email" type="email" autocomplete="email" required 
-                            class="appearance-none block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-colors"
+                    <div>
+                        <input id="email" name="email" type="email" autocomplete="email" required
                             placeholder="you@company.com">
                     </div>
                 </div>
 
                 <div>
-                    <label for="password" class="block text-sm font-medium text-slate-700">
+                    <label for="password">
                         Password
                     </label>
-                    <div class="mt-1">
-                        <input id="password" name="password" type="password" autocomplete="current-password" required 
-                            class="appearance-none block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition-colors"
+                    <div>
+                        <input id="password" name="password" type="password" autocomplete="current-password" required
                             placeholder="••••••••">
                     </div>
                 </div>
 
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center">
-                        <input id="remember-me" name="remember-me" type="checkbox" 
-                            class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-slate-300 rounded cursor-pointer">
-                        <label for="remember-me" class="ml-2 block text-sm text-slate-700 cursor-pointer">
+                <div>
+                    <div>
+                        <input id="remember-me" name="remember-me" type="checkbox">
+                        <label for="remember-me">
                             Remember me
                         </label>
                     </div>
 
-                    <div class="text-sm">
-                        <a href="#" class="font-medium text-indigo-600 hover:text-indigo-500 transition-colors">
+                    <div>
+                        <a href="#">
                             Forgot your password?
                         </a>
                     </div>
                 </div>
 
                 <div>
-                    <button type="submit" 
-                        class="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all transform active:scale-[0.98]">
+                    <button type="submit">
                         Sign in
                     </button>
                 </div>
             </form>
 
-            <div class="mt-6">
-                <div class="relative">
-                    <div class="absolute inset-0 flex items-center">
-                        <div class="w-full border-t border-slate-200"></div>
+            <div>
+                <div>
+                    <div>
+                        <div></div>
                     </div>
-                    <div class="relative flex justify-center text-sm">
-                        <span class="px-2 bg-white text-slate-500">
+                    <div>
+                        <span>
                             Or continue with
                         </span>
                     </div>
                 </div>
 
-                <div class="mt-6 grid grid-cols-1 gap-3">
-                    <a href="#" class="w-full inline-flex justify-center items-center gap-2 py-2.5 px-4 border border-slate-300 rounded-lg shadow-sm bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors">
-                        <svg class="h-5 w-5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                <div>
+                    <a href="#">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
                         Corporate SSO (SAML)
                     </a>
                 </div>
@@ -99,9 +92,9 @@
 
         </div>
         
-        <p class="mt-6 text-center text-sm text-slate-500">
+        <p>
             Need help accessing your assessment? 
-            <a href="#" class="font-medium text-indigo-600 hover:text-indigo-500 transition-colors">Contact Support</a>
+            <a href="#">Contact Support</a>
         </p>
 
     </div>
