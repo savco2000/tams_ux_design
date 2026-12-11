@@ -1,0 +1,17 @@
+# Dependencies
+/node_modules
+
+# Build artifacts
+/dist
+/build
+/out
+/public/css/app.css  # Adjust path to your specific output file name/location
+
+# Editor and OS files
+.DS_Store
+.env
+.vscode
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
